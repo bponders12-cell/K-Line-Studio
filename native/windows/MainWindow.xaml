@@ -1,0 +1,28 @@
+<Window x:Class="KLineStudio.Windows.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="K-Line Studio — OBD-II Pin 7 Read-Only Monitor (10,400 bps)"
+        Height="680" Width="1080" Background="#0B0F17" Foreground="#F1F5F9">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+            <ComboBox x:Name="PortSelector" Width="120" Margin="0,0,8,0" />
+            <Button Content="Init &amp; SAE Mode 01 RPM (01 0C)" Click="OnRunMinimalExampleClick" Padding="14,6" Margin="0,0,8,0" />
+            <Button Content="Poll Honda 71/17 (25 05 71 17)" Click="OnPollHondaTable17Click" Padding="14,6" Margin="0,0,8,0" />
+            <TextBlock x:Name="ReadOnlyText" VerticalAlignment="Center" Margin="8,0,0,0" Foreground="#10B981" Text="Read-Only Gate: AllowKlineWrites=false (10,400 locked)" />
+            <TextBlock x:Name="StatusText" VerticalAlignment="Center" Margin="14,0,0,0" Text="Disconnected" />
+        </StackPanel>
+
+        <ListView x:Name="FrameList" Grid.Row="1" Background="#121822" Foreground="#F1F5F9" FontFamily="Consolas" FontSize="12">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding LogLine}" Foreground="{Binding StatusBrush}" Margin="2,3" />
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Window>

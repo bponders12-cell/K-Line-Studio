@@ -1,0 +1,6 @@
+{
+  "name": "K-Line Studio",
+  "description": "Automotive OBD-II Pin 7 K-Line (ISO 9141-2 / KWP2000) diagnostic analyzer, real-time frame decoder, and Android/Windows reference suite.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
